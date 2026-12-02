@@ -7,6 +7,7 @@ import { ContextualCursor } from "@/components/patterns/contextual-cursor";
 import { CurtainRouteTransition } from "@/components/patterns/curtain-route-transition";
 import { NumericPreloader, BootAnnouncer } from "@/components/patterns/numeric-preloader";
 import { SiteBackground } from "@/components/background";
+import { PostHogInit } from "@/components/posthog-init";
 import { SiteFooter } from "@/components/site-footer";
 import { getManifest, getWorldwide } from "@/lib/data";
 
@@ -56,6 +57,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en" className={`${grotesk.variable} ${mono.variable}`}>
       <body>
+        <PostHogInit />
         <SiteBackground seed={seed} />
         <NumericPreloader />
         <CurtainRouteTransition />
